@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sabin T — Experimental Physics, Thin-Film Metrology &amp; Scientific Computing</title>
+  <meta
+    name="description"
+    content="Portfolio of Sabin T, M.Sc. Physics graduate from IIT Palakkad specializing in thin-film optical metrology, XRD, STM, solid-state synthesis, electrical characterization, and Python data analysis."
+  />
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)" />
+
+  <!-- Editorial Typography (with graceful system fallbacks offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Prevent flash of wrong monochrome theme -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sabin-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- ======================================================================
+       HEADER
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Sabin T — Home">
+        <span class="brand__monogram" aria-hidden="true">ST</span>
+        <span class="brand__text">
+          <span class="brand__name">Sabin T</span>
+          <span class="brand__role">M.Sc. Physics · IIT Palakkad</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#frontiers">Interests</a>
+        <a class="nav-link" href="#labs">Lab Work</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#background">Background</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="icon-btn cmd-trigger"
+          type="button"
+          id="cmdOpenBtn"
+          aria-label="Open quick command palette (Ctrl+K)"
+          title="Quick Jump (Ctrl+K)"
+        >
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <span class="cmd-trigger__kbd">⌘K</span>
+        </button>
+
+        <button
+          class="icon-btn"
+          type="button"
+          id="qrOpenBtn"
+          aria-label="Open digital business card QR and vCard download"
+          title="QR Card & Save Contact"
+        >
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 19h2" />
+          </svg>
+        </button>
+
+        <button
+          class="icon-btn"
+          type="button"
+          id="themeToggleBtn"
+          aria-label="Toggle light and dark monochrome mode"
+          title="Switch Light / Dark Monochrome (T)"
+        >
+          <svg class="icon icon--sm icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon icon--sm icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        </button>
+
+        <button
+          class="icon-btn"
+          type="button"
+          id="printCvBtn"
+          aria-label="Print or save portfolio as PDF CV"
+          title="Print / Save PDF"
+        >
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9V2h12v7" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+        </button>
+
+        <button
+          class="icon-btn menu-btn"
+          type="button"
+          id="drawerOpenBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       MAIN CONTENT
+       ====================================================================== -->
+  <main id="main">
+    <!-- HERO SECTION -->
+    <section class="section section--hero" id="top" aria-label="Introduction">
+      <!-- Monochrome Thin-Film Optical Interference Generative Canvas -->
+      <canvas class="hero-canvas" id="opticalCanvas" aria-hidden="true"></canvas>
+
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <div class="hero__eyebrow reveal">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>IIT Palakkad M.Sc. Physics · NIT Calicut</span>
+            </div>
+
+            <h1 class="hero__title reveal">
+              Precision <span class="serif-accent">metrology,</span><br />
+              materials &amp; data.
+            </h1>
+
+            <p class="hero__summary reveal">
+              M.Sc. Physics graduate (IIT Palakkad) with hands-on experience in thin-film optical metrology,
+              X-ray diffraction, scanning tunnelling microscopy, solid-state material processing, and electrical
+              characterization. Skilled in Python-based data analysis, optical modelling, and instrument
+              calibration, with a data-driven approach to process understanding and measurement precision.
+            </p>
+
+            <div class="hero__cta reveal">
+              <a class="btn btn--primary magnetic" href="#projects">
+                <span>Explore Research &amp; Work</span>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <button class="btn btn--outline magnetic" type="button" id="downloadCvBtn">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Download CV</span>
+              </button>
+              <a class="btn btn--ghost magnetic" href="#contact">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>Contact</span>
+              </a>
+            </div>
+
+            <div class="hero__meta reveal">
+              <span class="meta-item">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                Kerala, India
+              </span>
+
+              <button class="meta-item" type="button" data-copy="sabintmarch@gmail.com" title="Click to copy email">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                sabintmarch@gmail.com
+              </button>
+
+              <button class="meta-item" type="button" data-copy="+91 91887 73534" title="Click to copy phone number">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                +91 91887 73534
+              </button>
+
+              <a class="meta-item" href="https://github.com/SABIN-T" target="_blank" rel="noopener noreferrer" data-cursor="OPEN ↗">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+                github.com/SABIN-T
+              </a>
+            </div>
+          </div>
+
+          <!-- Architectural Dossier Card -->
+          <aside class="dossier-card crosshair-frame spotlight-card reveal" aria-label="Profile overview">
+            <div class="dossier-card__top">
+              <span class="dossier-card__label">Scientific Dossier · 01</span>
+              <span class="dossier-card__badge">Monochrome Edition</span>
+            </div>
+
+            <!-- Editorial Monochrome Portrait Slot (drop assets/portrait.jpg to display photo) -->
+            <div class="dossier-identity">
+              <div class="dossier-portrait" id="portraitFrame">
+                <img
+                  class="dossier-portrait__img"
+                  id="portraitImg"
+                  src="assets/portrait.jpg"
+                  alt="Sabin T editorial monochrome portrait"
+                  loading="eager"
+                />
+                <span class="dossier-portrait__fallback" aria-hidden="true">ST</span>
+              </div>
+              <div class="dossier-identity__meta">
+                <h2 class="dossier-identity__name">Sabin T</h2>
+                <p class="dossier-identity__sub">Experimental Physics · Optical Metrology</p>
+              </div>
+            </div>
+
+            <div class="dossier-metrics">
+              <div class="metric-box">
+                <span class="metric-box__val">AIR <span data-count-to="885">885</span></span>
+                <span class="metric-box__lbl">IIT JAM All India Rank</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-box__val">Cohort <span data-count-to="7">7</span></span>
+                <span class="metric-box__lbl">Samsung Fellowship Shortlisted</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-box__val"><span data-count-to="4">4</span> Labs</span>
+                <span class="metric-box__lbl">PPMS · XRD · UV-VIS · STM</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-box__val"><span data-count-to="7">7</span> Certs</span>
+                <span class="metric-box__lbl">IISc · IITs · COMSOL · FABLAB</span>
+              </div>
+            </div>
+
+            <div class="dossier-focus">
+              <div class="dossier-focus__row">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12h4l3-9 6 18 3-9h4" />
+                </svg>
+                <span><strong>Core Focus:</strong> Thin-Film Reflectometry, Semiconductor Metrology &amp; Optical Modelling</span>
+              </div>
+              <div class="dossier-focus__row">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <rect x="9" y="9" width="6" height="6" />
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+                </svg>
+                <span><strong>Current Role:</strong> Administration Trainee, Registrar’s Office, NIT Calicut</span>
+              </div>
+            </div>
+
+            <div class="gesture-hint">
+              <span>Press <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> to jump</span>
+              <span>Swipe cards on touch</span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Achievements Strip -->
+        <div class="achievements-strip reveal" aria-label="Key achievements">
+          <article class="achievement-pill spotlight-card">
+            <div class="achievement-pill__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="achievement-pill__title">Joint Admission Test for Masters (IIT JAM) — All India Rank 885</h2>
+              <p class="achievement-pill__desc">National-level postgraduate physics qualification earning admission to IIT Palakkad.</p>
+            </div>
+          </article>
+
+          <article class="achievement-pill spotlight-card" data-lens="semiconductor materials">
+            <div class="achievement-pill__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="achievement-pill__title">Shortlisted — Samsung Fellowship, Cohort 7</h2>
+              <p class="achievement-pill__desc">India Semiconductor Workforce Development Program recognizing semiconductor &amp; metrology aptitude.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Adaptive Visitor Lens & Quick-Proof Prompts -->
+        <div class="lens-panel reveal" aria-label="Tailor portfolio view by interest">
+          <div class="lens-bar" role="tablist" aria-label="Visitor role lens">
+            <span class="lens-bar__label">Tailor View:</span>
+            <button class="lens-pill is-active" type="button" role="tab" aria-selected="true" data-lens-pick="all">All Work</button>
+            <button class="lens-pill" type="button" role="tab" aria-selected="false" data-lens-pick="semiconductor">Semiconductor &amp; Optics</button>
+            <button class="lens-pill" type="button" role="tab" aria-selected="false" data-lens-pick="materials">Materials &amp; Thermal</button>
+            <button class="lens-pill" type="button" role="tab" aria-selected="false" data-lens-pick="software">Software &amp; Data</button>
+          </div>
+          <div class="prompt-bar" aria-label="Quick proof shortcuts">
+            <button class="prompt-chip" type="button" data-proof="#thesisCard">→ Thin-film metrology &amp; live sim?</button>
+            <button class="prompt-chip" type="button" data-proof="#interconnectCard">→ Optical interconnects interest?</button>
+            <button class="prompt-chip" type="button" data-proof="#thermalCard">→ Temperature dependence physics?</button>
+            <button class="prompt-chip" type="button" data-proof="#vanamapCard">→ Full-stack product shipped?</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC MONOCHROME INSTRUMENT TICKER -->
+    <div class="ticker-band" aria-label="Instruments and technical methods">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item"><strong>Hamamatsu C12880MA</strong><span class="ticker-sep"></span></span>
+          <span class="ticker-item">Optical Interconnects<span class="ticker-sep"></span></span>
+          <span class="ticker-item"><strong>Temperature Dependence (dn/dT &amp; R-T)</strong><span class="ticker-sep"></span></span>
+          <span class="ticker-item">Transfer Matrix Method<span class="ticker-sep"></span></span>
+          <span class="ticker-item"><strong>PPMS Four-Probe</strong><span class="ticker-sep"></span></span>
+          <span class="ticker-item">Scanning Tunnelling Microscopy<span class="ticker-sep"></span></span>
+          <span class="ticker-item"><strong>X-Ray Diffraction</strong><span class="ticker-sep"></span></span>
+          <span class="ticker-item">UV–VIS–NIR Spectrophotometry<span class="ticker-sep"></span></span>
+          <span class="ticker-item"><strong>COMSOL Multiphysics 6.3</strong><span class="ticker-sep"></span></span>
+          <span class="ticker-item">Python · NumPy · SciPy<span class="ticker-sep"></span></span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span class="ticker-item"><strong>Hamamatsu C12880MA</strong><span class="ticker-sep"></span></span>
+          <span class="ticker-item">Optical Interconnects<span class="ticker-sep"></span></span>
+          <span class="ticker-item"><strong>Temperature Dependence (dn/dT &amp; R-T)</strong><span class="ticker-sep"></span></span>
+          <span class="ticker-item">Transfer Matrix Method<span class="ticker-sep"></span></span>
+          <span class="ticker-item"><strong>PPMS Four-Probe</strong><span class="ticker-sep"></span></span>
+          <span class="ticker-item">Scanning Tunnelling Microscopy<span class="ticker-sep"></span></span>
+          <span class="ticker-item"><strong>X-Ray Diffraction</strong><span class="ticker-sep"></span></span>
+          <span class="ticker-item">UV–VIS–NIR Spectrophotometry<span class="ticker-sep"></span></span>
+          <span class="ticker-item"><strong>COMSOL Multiphysics 6.3</strong><span class="ticker-sep"></span></span>
+          <span class="ticker-item">Python · NumPy · SciPy<span class="ticker-sep"></span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         MAJOR PROJECTS & STARTUP
+         ==================================================================== -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <header class="section-header section-header--split reveal">
+          <div>
+            <span class="section-kicker">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 2v7.31M14 9.3V1.99M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0M5.52 16h12.96" />
+              </svg>
+              01 · Research &amp; Engineering Projects
+            </span>
+            <h2 class="section-title" id="projects-heading">
+              Instrumentation, optics &amp; <em>production software.</em>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Spanning non-destructive thin-film reflectometry hardware and analytical Transfer Matrix modelling
+            to deployed full-stack web engineering.
+          </p>
+        </header>
+
+        <div class="projects-grid">
+          <!-- Featured Thesis Project -->
+          <article class="project-card project-card--featured crosshair-frame spotlight-card reveal" id="thesisCard" data-lens="semiconductor software">
+            <div style="display:flex; flex-direction:column; gap:1.1rem;">
+              <div class="project-card__top">
+                <span class="tag-badge tag-badge--invert">Major Thesis Project</span>
+                <span class="date-chip">Jul 2025 – Mar 2026</span>
+              </div>
+
+              <div>
+                <h3 class="project-card__title">
+                  Thin Film Analysis of Al₂O₃ on Silicon Using Low-Cost Spectroscopic Reflectometry
+                </h3>
+                <p class="project-card__org">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                  </svg>
+                  Indian Institute of Technology Palakkad · Supervised by Dr. Arvind Ajoy
+                </p>
+              </div>
+
+              <ul class="bullet-list">
+                <li>Designed, built, and calibrated a reflectometry setup for non-destructive thin-film thickness measurement.</li>
+                <li>Modelled wavelength-dependent reflectance with Fresnel equations and the Transfer Matrix Method and fitted spectra to extract film thickness.</li>
+                <li>Assessed measurement repeatability and precision through statistical analysis of spectral data.</li>
+              </ul>
+
+              <div class="chip-row" aria-label="Tools used">
+                <span class="chip">Python</span>
+                <span class="chip">NumPy</span>
+                <span class="chip">SciPy</span>
+                <span class="chip">Matplotlib</span>
+                <span class="chip">Hamamatsu C12880MA</span>
+                <span class="chip">Transfer Matrix Method</span>
+                <span class="chip">Fresnel Equations</span>
+              </div>
+
+              <div class="project-card__actions">
+                <button class="btn btn--primary btn--sm" type="button" data-modal="al2o3" data-cursor="INSPECT">
+                  <span>Inspect Methodology</span>
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Animated Al2O3 Cross-Section + Fresnel/TMM Simulator + Industry Applications + Curve Fit Game -->
+            <div class="sim-panel" aria-label="Interactive Al2O3 on Silicon thin-film reflectance simulator">
+              <div class="sim-toolbar">
+                <span class="sim-panel__head">Live Lab · Al₂O₃ / Si Optical Stack</span>
+                <div class="sim-toolbar__btns">
+                  <button class="sim-action-btn" type="button" id="simSweepBtn" aria-pressed="false" data-cursor="ANIMATE">
+                    ▶ Sweep d
+                  </button>
+                  <button class="sim-action-btn" type="button" id="simFitBtn" aria-pressed="false" data-cursor="FIT DATA">
+                    ◎ Curve Fit
+                  </button>
+                </div>
+              </div>
+
+              <!-- Curve-Fitting Challenge Banner -->
+              <div class="sim-fit-banner" id="simFitBanner" role="status" aria-live="polite">
+                <span id="simFitStatus">Align TMM model to dashed C12880MA data</span>
+                <strong id="simFitRms">RMS: --%</strong>
+              </div>
+
+              <!-- Dual Canvas: Animated Film Thickness Cross-Section + Live R(λ) Spectrum -->
+              <div class="sim-canvas-wrap" data-cursor="PROBE">
+                <canvas
+                  class="sim-stack-canvas"
+                  id="stackCanvas"
+                  aria-label="Animated cross-section showing Al2O3 thin film expanding and interfering optical waves"
+                ></canvas>
+                <canvas
+                  class="sim-canvas"
+                  id="reflectanceCanvas"
+                  aria-label="Live reflectance spectrum curve across 340 to 850 nanometers"
+                ></canvas>
+              </div>
+
+              <div class="sim-controls">
+                <div class="sim-slider-head">
+                  <label for="thicknessSlider">Al₂O₃ Film Thickness (d)</label>
+                  <span class="sim-slider-val" id="thicknessReadout">90 nm</span>
+                </div>
+                <input
+                  class="sim-slider"
+                  id="thicknessSlider"
+                  type="range"
+                  min="20"
+                  max="500"
+                  step="1"
+                  value="90"
+                  aria-label="Al2O3 thin film thickness in nanometers"
+                  data-cursor="SLIDE"
+                />
+
+                <!-- Real-World Industrial Applications Switcher (Animates thickness & optical regime) -->
+                <div class="sim-apps" role="group" aria-label="Real-world thin-film applications">
+                  <button class="sim-app-btn is-active" type="button" data-app="arc" data-thickness="90">
+                    <span class="sim-app-btn__title">Anti-Reflection</span>
+                    <span class="sim-app-btn__meta">d ≈ 90 nm · Solar &amp; CMOS</span>
+                  </button>
+                  <button class="sim-app-btn" type="button" data-app="gate" data-thickness="45">
+                    <span class="sim-app-btn__title">High-κ Gate Oxide</span>
+                    <span class="sim-app-btn__meta">d ≈ 45 nm · MOSFET Fabs</span>
+                  </button>
+                  <button class="sim-app-btn" type="button" data-app="passivation" data-thickness="240">
+                    <span class="sim-app-btn__title">Photonic Passivation</span>
+                    <span class="sim-app-btn__meta">d ≈ 240 nm · Waveguide Cladding</span>
+                  </button>
+                  <button class="sim-app-btn" type="button" data-app="fabry" data-thickness="420">
+                    <span class="sim-app-btn__title">Fabry–Pérot Filter</span>
+                    <span class="sim-app-btn__meta">d ≈ 420 nm · Multi-Fringe Sensor</span>
+                  </button>
+                </div>
+                <p class="sim-app-desc" id="simAppDesc">
+                  <strong>Anti-Reflection Coating (90 nm):</strong> Quarter-wave optical path (n·d ≈ λ/4) causes destructive interference in visible light, maximizing photon absorption in silicon solar cells and CMOS image sensors.
+                </p>
+              </div>
+
+              <div class="sim-readouts">
+                <div>Peak λ<strong id="simPeakLambda">340 nm</strong></div>
+                <div>Mean R<strong id="simMeanR">14.2%</strong></div>
+                <div>Probe<strong id="simProbe">Hover curve</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Startup Project: VanaMap -->
+          <article class="project-card spotlight-card reveal" id="vanamapCard" data-lens="software">
+            <div class="project-card__top">
+              <span class="tag-badge tag-badge--invert">Startup Project</span>
+              <span class="date-chip">Dec 2025</span>
+            </div>
+
+            <div>
+              <h3 class="project-card__title">VanaMap: Intelligent Plant Recommendation Platform</h3>
+              <p class="project-card__org">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                www.vanamap.online
+              </p>
+            </div>
+
+            <ul class="bullet-list">
+              <li>Built and deployed a full-stack platform that recommends plants from location and environmental data.</li>
+              <li>Developed a room simulation feature and integrated an e-commerce workflow.</li>
+            </ul>
+
+            <div class="chip-row" aria-label="Technology stack">
+              <span class="chip">React.js</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">Express.js</span>
+              <span class="chip">MongoDB Atlas</span>
+              <span class="chip">JWT</span>
+              <span class="chip">Cloudinary</span>
+              <span class="chip">Vercel</span>
+            </div>
+
+            <div class="project-card__actions">
+              <a
+                class="btn btn--primary btn--sm"
+                href="https://www.vanamap.online"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Visit Live Platform</span>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+              <button class="btn btn--ghost btn--sm" type="button" data-modal="vanamap">
+                Architecture Notes
+              </button>
+            </div>
+          </article>
+
+          <!-- Undergraduate Major Project -->
+          <article class="project-card spotlight-card reveal" data-lens="semiconductor materials">
+            <div class="project-card__top">
+              <span class="tag-badge">B.Sc. Optics Project</span>
+              <span class="date-chip">Mar 2023</span>
+            </div>
+
+            <div>
+              <h3 class="project-card__title">Concentration Dependence of Refractive Index of Liquids</h3>
+              <p class="project-card__org">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" />
+                </svg>
+                Government Arts and Science College Nadapuram, University of Calicut
+              </p>
+            </div>
+
+            <ul class="bullet-list">
+              <li>Measured refractive indices at varying solute concentrations using a spectrometer and established the concentration–index relationship.</li>
+            </ul>
+
+            <div class="chip-row">
+              <span class="chip">Optical Spectrometry</span>
+              <span class="chip">Refractive Index</span>
+              <span class="chip">Calibration Curves</span>
+            </div>
+
+            <div class="project-card__actions">
+              <button class="btn btn--ghost btn--sm" type="button" data-modal="refractive" data-cursor="INSPECT">
+                <span>View Details</span>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         RESEARCH INTERESTS: OPTICAL INTERCONNECTS & TEMPERATURE DEPENDENCE
+         ==================================================================== -->
+    <section class="section" id="frontiers" aria-labelledby="frontiers-heading">
+      <div class="container">
+        <header class="section-header section-header--split reveal">
+          <div>
+            <span class="section-kicker">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18" />
+              </svg>
+              01B · Interactive Research Interests
+            </span>
+            <h2 class="section-title" id="frontiers-heading">
+              Optical interconnects &amp; <em>temperature dependence.</em>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Exploring how high-bandwidth silicon photonic interconnects route optical signals — and how
+            temperature shifts both carrier transport and refractive index across cryogenic to device regimes.
+          </p>
+        </header>
+
+        <div class="frontiers-grid">
+          <!-- Interactive Animation 01: Optical Interconnects -->
+          <article class="frontier-card crosshair-frame spotlight-card reveal" id="interconnectCard" data-lens="semiconductor">
+            <div class="project-card__top">
+              <span class="tag-badge tag-badge--invert">Research Interest · 01</span>
+              <span class="date-chip">Silicon Photonics · WDM</span>
+            </div>
+
+            <div>
+              <h3 class="project-card__title">Optical Interconnects &amp; Photonic Routing</h3>
+              <p class="section-lead" style="margin-top:0.35rem;">
+                Chip-to-chip photonic links replace resistive copper traces with low-loss guided lightwaves.
+                Tune wavelength detuning below to watch packets couple through a silicon microring resonator into the Drop port.
+              </p>
+            </div>
+
+            <div class="frontier-canvas-wrap">
+              <canvas
+                class="frontier-canvas"
+                id="interconnectCanvas"
+                aria-label="Live monochrome animation of optical pulses propagating through a silicon waveguide and microring resonator"
+              ></canvas>
+            </div>
+
+            <div class="frontier-controls">
+              <div class="sim-slider-head">
+                <label for="detuningSlider">Resonator Detuning (Δλ)</label>
+                <span class="sim-slider-val" id="detuningReadout">0.00 nm (Resonant)</span>
+              </div>
+              <input
+                class="sim-slider"
+                id="detuningSlider"
+                type="range"
+                min="-2.0"
+                max="2.0"
+                step="0.05"
+                value="0"
+                aria-label="Microring resonator wavelength detuning in nanometers"
+                data-cursor="TUNE"
+              />
+              <div class="sim-toolbar__btns">
+                <button class="sim-action-btn is-active" type="button" id="wdmModeBtn" aria-pressed="true">3-Ch WDM Active</button>
+                <button class="sim-action-btn" type="button" id="interconnectPauseBtn" aria-pressed="false">⏸ Pause Wave</button>
+              </div>
+            </div>
+
+            <div class="frontier-stats">
+              <div>Drop Port<strong id="dropPortStat">92%</strong></div>
+              <div>Through Port<strong id="throughPortStat">8%</strong></div>
+              <div>Channel<strong id="channelStat">1550.0 nm</strong></div>
+            </div>
+          </article>
+
+          <!-- Interactive Animation 02: Temperature Dependence -->
+          <article class="frontier-card crosshair-frame spotlight-card reveal" id="thermalCard" data-lens="semiconductor materials">
+            <div class="project-card__top">
+              <span class="tag-badge tag-badge--invert">Research Interest · 02</span>
+              <span class="date-chip">Cryogenic R(T) &amp; Thermo-Optic dn/dT</span>
+            </div>
+
+            <div>
+              <h3 class="project-card__title">Temperature Dependence in Materials &amp; Photonics</h3>
+              <p class="section-lead" style="margin-top:0.35rem;">
+                Sweep from cryogenic 4 K (superconducting transport &amp; quiet lattice) up to 450 K (elevated
+                silicon thermo-optic index drift dn/dT ≈ 1.86×10⁻⁴ K⁻¹ that detunes optical interconnects).
+              </p>
+            </div>
+
+            <div class="frontier-canvas-wrap">
+              <canvas
+                class="frontier-canvas"
+                id="thermalCanvas"
+                aria-label="Live monochrome animation of atomic thermal vibrations, superconducting R(T) transition, and thermo-optic resonance drift"
+              ></canvas>
+            </div>
+
+            <div class="frontier-controls">
+              <div class="sim-slider-head">
+                <label for="tempSlider">Sample / Die Temperature (T)</label>
+                <span class="sim-slider-val" id="tempReadout">300 K</span>
+              </div>
+              <input
+                class="sim-slider"
+                id="tempSlider"
+                type="range"
+                min="4"
+                max="450"
+                step="1"
+                value="300"
+                aria-label="Temperature in Kelvin from 4K to 450K"
+                data-cursor="HEAT / COOL"
+              />
+              <div class="sim-toolbar__btns">
+                <button class="sim-action-btn" type="button" id="tempSweepBtn" aria-pressed="false">▶ Sweep T</button>
+                <button class="sim-preset" type="button" data-temp="20">20 K (Cryo)</button>
+                <button class="sim-preset" type="button" data-temp="90">90 K (Tc)</button>
+                <button class="sim-preset is-active" type="button" data-temp="300">300 K</button>
+                <button class="sim-preset" type="button" data-temp="420">420 K (Die)</button>
+              </div>
+            </div>
+
+            <div class="frontier-stats">
+              <div>Regime<strong id="tempRegimeStat">Room / Normal</strong></div>
+              <div>YBCO R/R₃₀₀<strong id="tempResStat">1.00</strong></div>
+              <div>Si Δλ (dn/dT)<strong id="tempShiftStat">0.00 nm</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ADVANCED LABORATORY EXPERIMENTS (Swipeable Deck on Mobile/Tablet)
+         ==================================================================== -->
+    <section class="section" id="labs" aria-labelledby="labs-heading">
+      <div class="container">
+        <header class="section-header section-header--split reveal">
+          <div>
+            <span class="section-kicker">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" />
+              </svg>
+              02 · Advanced Laboratory Experiments
+            </span>
+            <h2 class="section-title" id="labs-heading">
+              Hands-on synthesis &amp; <em>characterization reports.</em>
+            </h2>
+          </div>
+          <p class="section-lead">
+            End-to-end experimental workflows covering superconducting ceramics, diffraction crystallography,
+            transparent conducting oxides, and atomic-scale tunnelling microscopy.
+          </p>
+        </header>
+
+        <div class="deck-controls">
+          <span class="deck-hint">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 8L22 12L18 16M6 8L2 12L6 16M2 12H22" />
+            </svg>
+            Swipe horizontally to explore reports
+          </span>
+          <div class="deck-nav">
+            <button class="icon-btn" type="button" id="deckPrevBtn" aria-label="Previous lab report">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button class="icon-btn" type="button" id="deckNextBtn" aria-label="Next lab report">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="labs-track" id="labsTrack" tabindex="0" aria-label="Advanced laboratory experiments">
+          <!-- Lab 1 -->
+          <article class="lab-card spotlight-card reveal" data-lens="materials">
+            <div class="lab-card__head">
+              <div class="lab-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </div>
+              <span class="lab-card__index">LAB 01 / REPORT</span>
+            </div>
+            <div>
+              <h3 class="lab-card__title">YBCO Synthesis and Electrical Characterization</h3>
+              <p class="lab-card__sub">Solid-state processing and PPMS measurements</p>
+            </div>
+            <ul class="bullet-list">
+              <li>Synthesized YBCO via precursor mixing, calcination, sintering, oxygen annealing, and pelletization.</li>
+              <li>Performed PPMS-based four-probe resistance and I–V measurements; analysed resistance–temperature data to identify the superconducting transition.</li>
+            </ul>
+            <div class="lab-card__footer">
+              <span class="chip">PPMS · Four-Probe</span>
+              <button class="btn btn--ghost btn--sm" type="button" data-modal="lab-ybco">Read Summary</button>
+            </div>
+          </article>
+
+          <!-- Lab 2 -->
+          <article class="lab-card spotlight-card reveal" data-lens="materials">
+            <div class="lab-card__head">
+              <div class="lab-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M3 20h18M5 20l4-12 3 7 3-11 4 16" />
+                </svg>
+              </div>
+              <span class="lab-card__index">LAB 02 / REPORT</span>
+            </div>
+            <div>
+              <h3 class="lab-card__title">X-Ray Diffraction and Microstructural Analysis of YBCO</h3>
+              <p class="lab-card__sub">Phase identification and peak analysis</p>
+            </div>
+            <ul class="bullet-list">
+              <li>Identified phases with Match software; performed baseline correction and peak fitting in Origin.</li>
+              <li>Applied Williamson–Hall analysis to estimate crystallite size and microstrain.</li>
+            </ul>
+            <div class="lab-card__footer">
+              <span class="chip">XRD · Match! · Origin</span>
+              <button class="btn btn--ghost btn--sm" type="button" data-modal="lab-xrd">Read Summary</button>
+            </div>
+          </article>
+
+          <!-- Lab 3 -->
+          <article class="lab-card spotlight-card reveal" data-lens="semiconductor materials">
+            <div class="lab-card__head">
+              <div class="lab-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="5" />
+                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                </svg>
+              </div>
+              <span class="lab-card__index">LAB 03 / REPORT</span>
+            </div>
+            <div>
+              <h3 class="lab-card__title">Optical Characterization of Indium Tin Oxide (ITO) Thin Films</h3>
+              <p class="lab-card__sub">UV–VIS–NIR spectrophotometry</p>
+            </div>
+            <ul class="bullet-list">
+              <li>Processed absorption data using bare-glass reference and baseline correction.</li>
+              <li>Estimated direct and indirect optical bandgaps of a transparent conducting oxide via Tauc-plot analysis.</li>
+            </ul>
+            <div class="lab-card__footer">
+              <span class="chip">UV–VIS–NIR · Tauc Plot</span>
+              <button class="btn btn--ghost btn--sm" type="button" data-modal="lab-ito">Read Summary</button>
+            </div>
+          </article>
+
+          <!-- Lab 4 -->
+          <article class="lab-card spotlight-card reveal" data-lens="semiconductor materials">
+            <div class="lab-card__head">
+              <div class="lab-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="2" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+                </svg>
+              </div>
+              <span class="lab-card__index">LAB 04 / REPORT</span>
+            </div>
+            <div>
+              <h3 class="lab-card__title">Atomic-Scale Surface Characterization of HOPG using STM</h3>
+              <p class="lab-card__sub">Scanning Tunnelling Microscopy</p>
+            </div>
+            <ul class="bullet-list">
+              <li>Acquired constant-current images and compared forward/retrace scans to verify imaging consistency.</li>
+              <li>Analysed I–V, I–distance spectra and line profiles to study tunnelling behaviour and surface periodicity.</li>
+            </ul>
+            <div class="lab-card__footer">
+              <span class="chip">STM · I–V / I–z</span>
+              <button class="btn btn--ghost btn--sm" type="button" data-modal="lab-stm">Read Summary</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TECHNICAL SKILLS MATRIX (Filterable)
+         ==================================================================== -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <header class="section-header section-header--split reveal">
+          <div>
+            <span class="section-kicker">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg>
+              03 · Technical Capabilities
+            </span>
+            <h2 class="section-title" id="skills-heading">
+              Experimental, analytical &amp; <em>computational toolkit.</em>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Filter across experimental instrumentation, solid-state synthesis, simulation platforms, and
+            scientific programming environments.
+          </p>
+        </header>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter technical skills">
+          <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-filter="all">All Domains (8)</button>
+          <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="experimental">Experimental &amp; Metrology</button>
+          <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="materials">Materials &amp; Electrical</button>
+          <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="computing">Data, Simulation &amp; Code</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <article class="skill-card spotlight-card reveal" data-category="experimental">
+            <div class="skill-card__head">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg class="icon icon--sm" viewBox="0 0 24 24">
+                  <path d="M2 12h4l3-9 6 18 3-9h4" />
+                </svg>
+              </div>
+              <h3 class="skill-card__title">Thin-Film &amp; Optical Metrology</h3>
+            </div>
+            <div class="chip-row">
+              <span class="chip">Spectroscopic reflectometry</span>
+              <span class="chip">UV–VIS–NIR spectrophotometry</span>
+              <span class="chip">Fresnel equations</span>
+              <span class="chip">Transfer Matrix Method</span>
+              <span class="chip">Tauc-plot analysis</span>
+            </div>
+          </article>
+
+          <article class="skill-card spotlight-card reveal" data-category="experimental">
+            <div class="skill-card__head">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg class="icon icon--sm" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5M11 8v6M8 11h6" />
+                </svg>
+              </div>
+              <h3 class="skill-card__title">Materials Characterization</h3>
+            </div>
+            <div class="chip-row">
+              <span class="chip">Scanning Tunnelling Microscopy (STM)</span>
+              <span class="chip">Peak fitting</span>
+              <span class="chip">Williamson–Hall analysis</span>
+            </div>
+          </article>
+
+          <article class="skill-card spotlight-card reveal" data-category="materials">
+            <div class="skill-card__head">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg class="icon icon--sm" viewBox="0 0 24 24">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </div>
+              <h3 class="skill-card__title">Electrical Characterization</h3>
+            </div>
+            <div class="chip-row">
+              <span class="chip">Four-probe resistance</span>
+              <span class="chip">I–V measurements</span>
+              <span class="chip">Temperature-dependent (PPMS)</span>
+            </div>
+          </article>
+
+          <article class="skill-card spotlight-card reveal" data-category="materials">
+            <div class="skill-card__head">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg class="icon icon--sm" viewBox="0 0 24 24">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+              </div>
+              <h3 class="skill-card__title">Materials Processing</h3>
+            </div>
+            <div class="chip-row">
+              <span class="chip">Solid-state synthesis</span>
+              <span class="chip">Calcination</span>
+              <span class="chip">Sintering</span>
+              <span class="chip">Oxygen annealing</span>
+              <span class="chip">Pelletization</span>
+            </div>
+          </article>
+
+          <article class="skill-card spotlight-card reveal" data-category="computing">
+            <div class="skill-card__head">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg class="icon icon--sm" viewBox="0 0 24 24">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <h3 class="skill-card__title">Programming &amp; Data Analysis</h3>
+            </div>
+            <div class="chip-row">
+              <span class="chip">Python (NumPy, SciPy, Matplotlib)</span>
+              <span class="chip">Origin</span>
+              <span class="chip">ImageJ</span>
+              <span class="chip">Match!</span>
+              <span class="chip">SciServer</span>
+            </div>
+          </article>
+
+          <article class="skill-card spotlight-card reveal" data-category="computing">
+            <div class="skill-card__head">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg class="icon icon--sm" viewBox="0 0 24 24">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                  <line x1="12" y1="22.08" x2="12" y2="12" />
+                </svg>
+              </div>
+              <h3 class="skill-card__title">Simulation &amp; Design</h3>
+            </div>
+            <div class="chip-row">
+              <span class="chip">COMSOL Multiphysics 6.3</span>
+              <span class="chip">Autodesk Fusion 360</span>
+              <span class="chip">Inkscape</span>
+            </div>
+          </article>
+
+          <article class="skill-card spotlight-card reveal" data-category="computing">
+            <div class="skill-card__head">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg class="icon icon--sm" viewBox="0 0 24 24">
+                  <circle cx="18" cy="18" r="3" />
+                  <circle cx="6" cy="6" r="3" />
+                  <path d="M6 21V9a9 9 0 0 0 9 9" />
+                </svg>
+              </div>
+              <h3 class="skill-card__title">Web &amp; Software</h3>
+            </div>
+            <div class="chip-row">
+              <span class="chip">Git / GitHub</span>
+              <span class="chip">LaTeX</span>
+              <span class="chip">React.js</span>
+              <span class="chip">Node.js / Express</span>
+              <span class="chip">MongoDB Atlas</span>
+            </div>
+          </article>
+
+          <article class="skill-card spotlight-card reveal" data-category="computing">
+            <div class="skill-card__head">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg class="icon icon--sm" viewBox="0 0 24 24">
+                  <path d="M12 2a10 10 0 1 0 10 10" />
+                  <path d="M12 12 20 4" />
+                  <circle cx="12" cy="12" r="2" />
+                </svg>
+              </div>
+              <h3 class="skill-card__title">Scientific Data Analysis</h3>
+            </div>
+            <div class="chip-row">
+              <span class="chip">XSPEC (X-ray spectral analysis)</span>
+              <span class="chip">Fermipy (Fermi-LAT gamma-ray data)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         EDUCATION & EXPERIENCE
+         ==================================================================== -->
+    <section class="section" id="background" aria-labelledby="background-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+            04 · Academic &amp; Professional Trajectory
+          </span>
+          <h2 class="section-title" id="background-heading">
+            Education &amp; <em>experience.</em>
+          </h2>
+        </header>
+
+        <div class="dual-columns">
+          <!-- Education Column -->
+          <div>
+            <h3 class="col-heading">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              Education
+            </h3>
+            <div class="timeline">
+              <article class="timeline-item reveal">
+                <div class="timeline-item__meta">
+                  <span class="date-chip">Aug 2024 – Jul 2026</span>
+                  <span class="score-pill">CGPA: 6.30 / 10</span>
+                </div>
+                <h4 class="timeline-item__title">Indian Institute of Technology Palakkad</h4>
+                <p class="timeline-item__org">M.Sc. Physics</p>
+              </article>
+
+              <article class="timeline-item reveal">
+                <div class="timeline-item__meta">
+                  <span class="date-chip">Sep 2020 – May 2023</span>
+                  <span class="score-pill">CGPA: 8.075 / 10</span>
+                </div>
+                <h4 class="timeline-item__title">University of Calicut</h4>
+                <p class="timeline-item__org">B.Sc. Physics</p>
+              </article>
+
+              <article class="timeline-item reveal">
+                <div class="timeline-item__meta">
+                  <span class="date-chip">Jul 2018 – May 2020</span>
+                  <span class="score-pill">9.23 / 10</span>
+                </div>
+                <h4 class="timeline-item__title">Kerala Board of Higher Secondary Education</h4>
+                <p class="timeline-item__org">Science</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Experience Column -->
+          <div>
+            <h3 class="col-heading">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+              Experience
+            </h3>
+            <div class="timeline">
+              <article class="timeline-item reveal">
+                <div class="timeline-item__meta">
+                  <span class="date-chip">Jul 2026 – Present</span>
+                  <span class="score-pill">1-year contract</span>
+                </div>
+                <h4 class="timeline-item__title">Administration Trainee (Non-Teaching Staff)</h4>
+                <p class="timeline-item__org">National Institute of Technology Calicut, Registrar’s Office</p>
+                <ul class="bullet-list">
+                  <li>Supported day-to-day Registrar’s Office operations; prepared, verified, and maintained official records and documents with accuracy.</li>
+                </ul>
+              </article>
+
+              <article class="timeline-item reveal">
+                <div class="timeline-item__meta">
+                  <span class="date-chip">2023 – 2024</span>
+                  <span class="score-pill">Operations</span>
+                </div>
+                <h4 class="timeline-item__title">Cafe Assistant</h4>
+                <p class="timeline-item__org">Page Systems, Vadakara, Calicut</p>
+                <ul class="bullet-list">
+                  <li>Assisted customers with online applications and government portal services; handled printing, scanning, and document preparation.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         WORKSHOPS, TRAINING & LEADERSHIP
+         ==================================================================== -->
+    <section class="section" id="training" aria-labelledby="training-heading">
+      <div class="container">
+        <header class="section-header section-header--split reveal">
+          <div>
+            <span class="section-kicker">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+              05 · Workshops, Training &amp; Leadership
+            </span>
+            <h2 class="section-title" id="training-heading">
+              Continuous specialization &amp; <em>community service.</em>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Specialized training across semiconductor technology, multiphysics simulation, space science
+            statistics, laser fabrication, and entrepreneurship.
+          </p>
+        </header>
+
+        <div class="workshops-list reveal" role="list" aria-label="Workshops and training programs">
+          <div class="workshop-row" role="listitem">
+            <span class="workshop-row__date">Jan 2026</span>
+            <span class="workshop-row__title">Student Entrepreneurship Development Program (AARAMBH)</span>
+            <span class="workshop-row__org">TECHIN, IIT Palakkad</span>
+          </div>
+          <div class="workshop-row" role="listitem">
+            <span class="workshop-row__date">Sep 2025</span>
+            <span class="workshop-row__title">Hands-on Training on COMSOL Multiphysics</span>
+            <span class="workshop-row__org">COMSOL Multiphysics Pvt. Ltd., IIT Palakkad</span>
+          </div>
+          <div class="workshop-row" role="listitem">
+            <span class="workshop-row__date">Jul 2025</span>
+            <span class="workshop-row__title">Analysis and Statistical Modelling of Space Science Data</span>
+            <span class="workshop-row__org">MCNS / SPARC III, hosted by IIT Kharagpur</span>
+          </div>
+          <div class="workshop-row" role="listitem">
+            <span class="workshop-row__date">Jul 2025</span>
+            <span class="workshop-row__title">Fundamentals of Lean Startup Approach</span>
+            <span class="workshop-row__org">IIT Hyderabad</span>
+          </div>
+          <div class="workshop-row" role="listitem">
+            <span class="workshop-row__date">Jul 2025</span>
+            <span class="workshop-row__title">Human Interplanetary Mission: An Overview</span>
+            <span class="workshop-row__org">Galaxyz Space Pvt. Ltd.</span>
+          </div>
+          <div class="workshop-row" role="listitem">
+            <span class="workshop-row__date">Jun 2025</span>
+            <span class="workshop-row__title">2D Designing and Cutting with CO₂ Laser Machine</span>
+            <span class="workshop-row__org">FABLAB Kerala, Technopark</span>
+          </div>
+          <div class="workshop-row" role="listitem">
+            <span class="workshop-row__date">Dec 2024</span>
+            <span class="workshop-row__title">CeNSE Winter School on Semiconductor Technology (online)</span>
+            <span class="workshop-row__org">Centre for Nano Science and Engineering, IISc Bengaluru</span>
+          </div>
+        </div>
+
+        <!-- Leadership -->
+        <div class="leadership-grid reveal" aria-label="Leadership roles">
+          <article class="leadership-card">
+            <div class="achievement-pill__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="achievement-pill__title">Class Representative, IIT Palakkad</h3>
+              <p class="achievement-pill__desc">Coordinated communication between students and faculty.</p>
+            </div>
+          </article>
+
+          <article class="leadership-card">
+            <div class="achievement-pill__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="achievement-pill__title">NSS Volunteer (National Service Scheme)</h3>
+              <p class="achievement-pill__desc">Participated in community service and outreach activities.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT & ACADEMIC REFERENCE
+         ==================================================================== -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            06 · Contact &amp; Reference
+          </span>
+          <h2 class="section-title" id="contact-heading">
+            Direct channels &amp; <em>academic reference.</em>
+          </h2>
+        </header>
+
+        <div class="contact-grid">
+          <!-- Direct Contact -->
+          <div class="contact-card crosshair-frame spotlight-card reveal">
+            <div>
+              <span class="dossier-card__label">Direct Inquiry</span>
+              <h3 class="project-card__title" style="margin-top:0.35rem;">Let’s discuss metrology, research, or engineering roles.</h3>
+            </div>
+
+            <div class="contact-channels">
+              <div class="channel-row">
+                <div class="channel-row__info">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  <div class="channel-row__text">
+                    <span class="channel-row__label">Email</span>
+                    <a class="channel-row__val" href="mailto:sabintmarch@gmail.com">sabintmarch@gmail.com</a>
+                  </div>
+                </div>
+                <button class="copy-btn" type="button" data-copy="sabintmarch@gmail.com">Copy</button>
+              </div>
+
+              <div class="channel-row">
+                <div class="channel-row__info">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <div class="channel-row__text">
+                    <span class="channel-row__label">Phone</span>
+                    <a class="channel-row__val" href="tel:+919188773534">+91 91887 73534</a>
+                  </div>
+                </div>
+                <button class="copy-btn" type="button" data-copy="+91 91887 73534">Copy</button>
+              </div>
+
+              <div class="channel-row">
+                <div class="channel-row__info">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <div class="channel-row__text">
+                    <span class="channel-row__label">Location</span>
+                    <span class="channel-row__val">Kerala, India</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Embedded Quick Direct Message Form -->
+            <form class="contact-form" id="contactForm" novalidate>
+              <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="field-grid">
+                <div class="field">
+                  <label class="field__label" for="senderName">Your Name</label>
+                  <input class="field__input" id="senderName" name="name" type="text" placeholder="Dr. / Recruiter / Collaborator" required />
+                </div>
+                <div class="field">
+                  <label class="field__label" for="senderEmail">Email Address</label>
+                  <input class="field__input" id="senderEmail" name="email" type="email" placeholder="you@institution.org" required />
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="senderMessage">Message</label>
+                <textarea class="field__textarea" id="senderMessage" name="message" placeholder="Share a role, research collaboration, or lab inquiry..." required></textarea>
+              </div>
+              <div class="contact-form__foot">
+                <span class="form-note" id="formStatus">Direct dispatch to sabintmarch@gmail.com</span>
+                <button class="btn btn--primary btn--sm" type="submit" id="contactSubmitBtn">
+                  <span>Send Message</span>
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m22 2-7 20-4-9-9-4Z" />
+                    <path d="M22 2 11 13" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+
+            <!-- Social Links (Update LinkedIn & GitHub URLs in app.js PROFILE_LINKS or directly below) -->
+            <div class="project-card__actions" style="border-top:1px solid var(--border); padding-top:1rem;">
+              <a class="btn btn--outline btn--sm" id="linkedinLink" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                LinkedIn
+              </a>
+              <a class="btn btn--outline btn--sm" id="githubLink" href="https://github.com/SABIN-T" target="_blank" rel="noopener noreferrer" data-cursor="OPEN ↗">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+                GitHub
+              </a>
+              <a class="btn btn--outline btn--sm" href="https://www.vanamap.online" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20" />
+                </svg>
+                VanaMap
+              </a>
+            </div>
+          </div>
+
+          <!-- Academic Reference -->
+          <aside class="reference-card spotlight-card reveal" aria-label="Academic reference">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem;">
+              <span class="dossier-card__label">Academic Reference</span>
+              <span class="tag-badge">Thesis Supervisor</span>
+            </div>
+
+            <div>
+              <h3 class="project-card__title">Dr. Arvind Ajoy</h3>
+              <p class="project-card__org" style="margin-top:0.3rem;">
+                Associate Professor, Department of Electrical Engineering<br />
+                Indian Institute of Technology Palakkad
+              </p>
+            </div>
+
+            <p class="section-lead">
+              Project supervisor for <em>“Thin Film Analysis of Al₂O₃ on Silicon Using Low-Cost Spectroscopic Reflectometry.”</em>
+            </p>
+
+            <div class="contact-channels" style="margin-top:auto;">
+              <div class="channel-row">
+                <div class="channel-row__info">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  <div class="channel-row__text">
+                    <span class="channel-row__label">Institutional Email</span>
+                    <a class="channel-row__val" href="mailto:arvindajoy@iitpkd.ac.in">arvindajoy@iitpkd.ac.in</a>
+                  </div>
+                </div>
+                <button class="copy-btn" type="button" data-copy="arvindajoy@iitpkd.ac.in">Copy</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>© <span id="yearNow">2026</span> Sabin T · Kerala, India</span>
+      <span class="mono">Pure Monochrome · Keyboard &amp; Touch Gesture Ready</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MOBILE FLOATING THUMB DOCK (<768px)
+       ====================================================================== -->
+  <nav class="mobile-dock" aria-label="Quick mobile navigation">
+    <a class="mobile-dock__item is-active" href="#top" data-dock="top">
+      <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      </svg>
+      <span class="mobile-dock__label">Home</span>
+    </a>
+    <a class="mobile-dock__item" href="#projects" data-dock="projects">
+      <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 2v7.31M14 9.3V1.99M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0" />
+      </svg>
+      <span class="mobile-dock__label">Work</span>
+    </a>
+    <a class="mobile-dock__item" href="#skills" data-dock="skills">
+      <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+        <polyline points="2 17 12 22 22 17" />
+      </svg>
+      <span class="mobile-dock__label">Skills</span>
+    </a>
+    <a class="mobile-dock__item" href="#contact" data-dock="contact">
+      <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      </svg>
+      <span class="mobile-dock__label">Contact</span>
+    </a>
+  </nav>
+
+  <!-- ======================================================================
+       MOBILE SWIPEABLE NAVIGATION DRAWER
+       ====================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer__head">
+      <span class="mono" style="font-size:0.76rem; color:var(--ink-muted);">NAVIGATION · SWIPE RIGHT TO CLOSE</span>
+      <button class="icon-btn" type="button" id="drawerCloseBtn" aria-label="Close navigation menu">
+        <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-drawer__nav">
+      <a class="mobile-drawer__link" href="#top"><span>Overview</span><span class="mono">00</span></a>
+      <a class="mobile-drawer__link" href="#projects"><span>Projects &amp; Thin-Film Sim</span><span class="mono">01</span></a>
+      <a class="mobile-drawer__link" href="#frontiers"><span>Optical Interconnects &amp; Thermal</span><span class="mono">02</span></a>
+      <a class="mobile-drawer__link" href="#labs"><span>Lab Experiments</span><span class="mono">03</span></a>
+      <a class="mobile-drawer__link" href="#skills"><span>Technical Skills</span><span class="mono">04</span></a>
+      <a class="mobile-drawer__link" href="#background"><span>Education &amp; Experience</span><span class="mono">05</span></a>
+      <a class="mobile-drawer__link" href="#training"><span>Workshops &amp; Leadership</span><span class="mono">06</span></a>
+      <a class="mobile-drawer__link" href="#contact"><span>Contact &amp; Reference</span><span class="mono">07</span></a>
+    </nav>
+
+    <div class="mobile-drawer__foot">
+      <button class="btn btn--primary" type="button" id="drawerPrintBtn">Print / Save PDF CV</button>
+      <button class="btn btn--outline" type="button" id="drawerVcardBtn">Save Contact Card (.vcf)</button>
+    </div>
+  </aside>
+
+  <!-- Desktop Architectural Edge Chapter Rail -->
+  <aside class="chapter-rail" aria-label="Section progress rail">
+    <a class="chapter-rail__item is-active" href="#top" data-rail="top"><span class="chapter-rail__label">00 Overview</span><span class="chapter-rail__dot"></span></a>
+    <a class="chapter-rail__item" href="#projects" data-rail="projects"><span class="chapter-rail__label">01 Projects &amp; Sim</span><span class="chapter-rail__dot"></span></a>
+    <a class="chapter-rail__item" href="#frontiers" data-rail="frontiers"><span class="chapter-rail__label">02 Interests</span><span class="chapter-rail__dot"></span></a>
+    <a class="chapter-rail__item" href="#labs" data-rail="labs"><span class="chapter-rail__label">03 Lab Work</span><span class="chapter-rail__dot"></span></a>
+    <a class="chapter-rail__item" href="#skills" data-rail="skills"><span class="chapter-rail__label">04 Skills</span><span class="chapter-rail__dot"></span></a>
+    <a class="chapter-rail__item" href="#background" data-rail="background"><span class="chapter-rail__label">05 Background</span><span class="chapter-rail__dot"></span></a>
+    <a class="chapter-rail__item" href="#training" data-rail="training"><span class="chapter-rail__label">06 Training</span><span class="chapter-rail__dot"></span></a>
+    <a class="chapter-rail__item" href="#contact" data-rail="contact"><span class="chapter-rail__label">07 Contact</span><span class="chapter-rail__dot"></span></a>
+  </aside>
+
+  <!-- Digital Business Card & Offline QR Modal -->
+  <div class="modal-backdrop" id="qrBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="sheet-modal" style="max-width:420px;">
+      <div class="sheet-modal__head">
+        <div>
+          <span class="dossier-card__label">Digital Contact Card</span>
+          <h3 class="project-card__title" id="qrTitle" style="margin-top:0.2rem;">Sabin T · vCard</h3>
+        </div>
+        <button class="icon-btn" type="button" id="qrCloseBtn" aria-label="Close QR contact card">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="qr-card">
+        <div class="qr-box" id="qrBox" aria-label="Monochrome QR code for Sabin T contact"></div>
+        <p class="section-lead" style="font-size:var(--text-xs);">
+          Scan to open email inquiry or download a <code>.vcf</code> contact card straight to your phonebook.
+        </p>
+        <div class="qr-actions">
+          <button class="btn btn--primary btn--sm" type="button" id="downloadVcardBtn">Download .vcf Contact</button>
+          <button class="btn btn--outline btn--sm" type="button" data-copy="sabintmarch@gmail.com">Copy Email</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context-Aware Monochrome Cursor Pill (Desktop Only) -->
+  <div class="cursor-pill" id="cursorPill" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       DETAIL BOTTOM-SHEET MODAL (Drag-Down-to-Dismiss Supported)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="detailBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-modal" id="detailSheet">
+      <div class="sheet-handle-wrap" id="sheetHandle" aria-hidden="true">
+        <div class="sheet-handle"></div>
+      </div>
+      <div class="sheet-modal__head">
+        <div>
+          <span class="dossier-card__label" id="sheetKicker">Dossier Detail</span>
+          <h3 class="project-card__title" id="sheetTitle" style="margin-top:0.25rem;"></h3>
+        </div>
+        <button class="icon-btn" type="button" id="detailCloseBtn" aria-label="Close detail dialog">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="sheet-modal__body" id="sheetBody"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       COMMAND PALETTE (Ctrl+K / Cmd+K)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="cmdBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Quick command palette">
+    <div class="cmd-modal" id="cmdModal">
+      <div class="cmd-input-wrap">
+        <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          class="cmd-input"
+          id="cmdInput"
+          type="search"
+          placeholder="Search sections, projects, skills, or actions..."
+          autocomplete="off"
+          aria-label="Search portfolio"
+        />
+        <button class="icon-btn" type="button" id="cmdCloseBtn" aria-label="Close command palette">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="cmd-list" id="cmdList" role="listbox"></div>
+      <div class="cmd-foot">
+        <span>↑↓ Navigate · Enter Select</span>
+        <span>ESC Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
